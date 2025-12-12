@@ -90,59 +90,6 @@ Armazena metadados sobre a estrutura do banco de dados, como definições de tab
 Gerenciador de Conexões:
 Gerencia conexões de clientes, autenticação e comunicação entre usuários/aplicações e o servidor de banco de dados.
 
-Database Management Systems (DBMS)
-Introduction
-A Database Management System (DBMS) is used to manage a database. A DBMS enables users to create, read, update, delete, and secure data within a database. It essentially serves as an interface between the database and the end-user or application.
-
-In this lesson, you will explore the following topics regarding database management systems:
-
-[What can a DBMS do?](https://orbit.starburst.io/path/starburst-certified-seller/database-basics/15327#what)
-[Components of a DBMS](https://orbit.starburst.io/path/starburst-certified-seller/database-basics/15327#components)
-What can a DBMS do?
-A DBMS may support the following administrative tasks:
-
-Configuring authentication and authorization
-This includes configuring user accounts, defining access policies, and modifying restrictions. These operations allow administrators to limit access to underlying data, control user actions, and manage users in databases.
-
-Providing data backup
-A DBMS can simplify the database backup process by providing a simple interface to manage backups. 
-
-Performance tuning
-By using integrated tools, a DBMS can monitor the performance of databases and enable users to tune databases by creating optimized indexes. This reduces I/O to optimize SQL queries, enabling the best performance from the database.
-
-Data recovery
-A DBMS provides a recovery platform with the necessary tools to fully or partially restore databases to their previous state.
-
-Centralized data viewing
-A DBMS provides a centralized view of data that can be accessed by multiple users in a secure manner. 
-
-Features of a DBMS
-A Database Management System is a complex component of the data ecosystem and has many integrated pieces that allow it to function as intended. A typical enterprise-grade Database Management System has the following features:
-
-Storage engine
-The storage engine is the core component of a DBMS. It interacts with the file system at an OS level to store data. All queries go through the storage engine. 
-
-Query language
-The DBMS must also provide an application programming interface (API) to access and modify the data, typically in the form of a query language. SQL is an example of such a query language.
-
-Optimization engine
-An optimization engine is used to parse queries and determine the best execution plan.  
-
-Query processor
-The query processor acts as the intermediary between the queries written by the end-user and the database. It interprets queries and makes them into actionable commands that can be understood by the database to perform the appropriate functionality.
-
-Support for indexing
-Indexes are special lookup data structures that can be used to speed up data retrieval. An index in a database is similar to an index in the back of a book, or a card catalog at a library.
-
-Metadata catalog
-The metadata catalog can also be referred to as the system catalog or database dictionary. It is a repository for all of the database objects that have been created. This repository is updated dynamically whenever an object is created within the database. This catalog is used to verify user requests for data. 
-
-Log manager
-The log manager is essential in managing data integrity, backup, and recovery. It keeps a record of all changes made to data managed by the DBMS, and ensures that the records are made efficiently and accurately. 
-
-Data utilities
-A DBMS typically includes an additional set of utilities for managing activities such as reorganization, runstats, backup and copy, recovery, integrity check, load data, unload data, and repair database.
-
 Bancos de Dados Relacionais
 
 Introdução
@@ -185,3 +132,170 @@ Uma chave primária é usada para garantir que cada linha em uma tabela seja ún
 Uma chave estrangeira pode ser uma ou mais colunas e é usada para fornecer uma ligação entre duas tabelas.
 
 Uma chave natural é um tipo de chave única formada por atributos que existem e são usados no mundo externo fora do banco de dados.
+
+Transações em Banco de Dados
+
+Introdução
+Em um ambiente de banco de dados, uma transação é uma unidade de trabalho executada dentro de um sistema de gerenciamento de banco de dados contra um banco de dados. Em outras palavras, ela representa uma mudança dentro do banco de dados. O gerenciamento de transações é motivado por duas preocupações principais: o acesso simultâneo ao banco de dados por vários clientes e a resiliência a falhas do sistema. Nesta lição, você aprenderá mais sobre dados transacionais e os princípios com os quais eles devem estar em conformidade.
+
+Você fará isso abordando os seguintes tópicos:
+
+Dados Transacionais
+
+Operações CRUD
+
+Conformidade ACID
+
+Normalização de Dados
+
+Dados Transacionais
+Os dados transacionais suportam as operações do dia a dia de um negócio. Enquanto os bancos de dados analíticos focam amplamente na agregação, os bancos de dados transacionais focam no registro de uma entidade por vez. Por exemplo, um banco de dados transacional pode registrar dados de usuários, dados de pedidos ou dados de pacientes. Em cada caso, o sistema atuará como um registro de entidades. Quando um novo usuário é adicionado, isso será incorporado ao banco de dados. Quando um novo pedido é criado, ele será adicionado. Quando um novo paciente é registrado ou seus detalhes mudam, isso será ajustado individualmente, registro por registro.
+
+A seguir estão exemplos comuns de dados transacionais, embora esta lista possa ser facilmente estendida:
+
+Compras - itens comprados por um cliente.
+
+Créditos/Débitos - dinheiro adicionado ou subtraído de uma conta.
+
+Empréstimo de Livro - uma biblioteca empresta livros a um usuário.
+
+Assinaturas - um cliente assina um serviço.
+
+Operações CRUD
+É importante notar que as operações realizadas nas entidades em um banco de dados transacional seguem certas especificações. Independentemente de um sistema conter dados de usuário, de pedidos ou de pacientes, toda operação realizada irá CRIAR, LER (do inglês Read), ATUALIZAR (do inglês Update) ou EXCLUIR (do inglês Delete) um registro. Esse conjunto de operações é frequentemente referido pelo acrônimo CRUD. Por exemplo, um novo usuário pode ser criado quando é adicionado ao sistema. Quando um usuário do banco de dados acessa informações sobre esse usuário, os dados são lidos. Quando o usuário atualiza seu endereço ou número de telefone, os dados são atualizados, e quando esse usuário decide que gostaria de ser removido do sistema, o usuário é excluído.
+
+Além disso, os bancos de dados transacionais geralmente têm a capacidade de reverter (rollback) ou desfazer uma transação se ela não foi concluída adequadamente. Esta é uma extensão adicional das operações CRUD, aplicando medidas de segurança e controles em torno das funções CRUD.
+
+Conformidade ACID
+Como os dados transacionais suportam as operações comerciais diárias, eles devem ser precisos e consistentes em todos os momentos. O esforço para garantir essa precisão e consistência é conhecido como integridade dos dados, e é um conceito-chave ao discutir bancos de dados transacionais. Para manter a integridade dos dados, os bancos de dados transacionais devem estar em conformidade com especificações conhecidas. Um padrão comum de conformidade é a conformidade ACID.
+
+ACID é um acrônimo composto por quatro propriedades - Atômica, Consistente, Isolada e Durável. Juntas, elas formam um conjunto de princípios que garantem que as transações do banco de dados sejam processadas com confiabilidade. Vamos examinar cada uma delas com mais detalhes.
+
+Atômica - Assim como os objetos físicos podem ser divididos em átomos, as transações podem ser divididas em partes menores. Quando um banco de dados é atômico, significa que se uma parte de uma transação falhar, toda a transação falha como resultado. Considere uma transferência de dinheiro de uma conta bancária para outra. Isso consiste em duas ações: retirar dinheiro da primeira conta e depositá-lo na segunda conta. Tratar essas transações como um evento singular garante que o dinheiro não será perdido nem criado se uma delas falhar.
+
+Consistente - Os bancos de dados empregam regras de validação de dados para garantir que operem conforme o planejado. A consistência exige que apenas os dados que aderem às regras sejam gravados no banco de dados. Você provavelmente já experimentou regras de validação de dados ao preencher um formulário online com campos obrigatórios. Você não consegue enviar o formulário até preencher todos os campos obrigatórios.
+
+Isolada - Os bancos de dados são grandes. A qualquer momento, é provável que estejam processando muitas transações simultaneamente. O princípio do isolamento refere-se à capacidade do banco de dados de processar cada uma das transações individualmente, sem a ameaça de uma interferir na outra. Um bom exemplo disso são as compras online. Suponha que você e outro cliente estivessem tentando obter o último par de sapatos de uma loja de comércio eletrônico específica. O isolamento garante que a pessoa que clicar primeiro no botão de compra será aquela que consegue os sapatos.
+
+Durável - Os bancos de dados são projetados com a expectativa de que a tecnologia falhe de vez em quando. Planejar com antecedência ajuda a garantir que a falha seja gerenciada de maneira controlada e não termine em catástrofe. O princípio da durabilidade faz exatamente isso. Um banco de dados durável garante que as transações sejam salvas com precisão, independentemente de falhas no sistema. O exemplo anterior de comércio eletrônico também funciona aqui. Suponha que os sapatos que você estava comprando fossem de uma edição limitada e esgotando rapidamente. Imagine que você conclui sua compra, mas imediatamente depois houve uma falha no sistema. Isso seria uma má notícia para seus sapatos! Se não houvesse como garantir a durabilidade, a transação simplesmente seria perdida. Felizmente, na maioria dos bancos de dados modernos, as transações são registradas mesmo no caso de falha do sistema. Isso significa que os dados são salvos antes da conclusão da transação.
+
+Embora alguns casos de uso analítico possam exigir conformidade ACID, geralmente isso não é tão importante quanto para os casos de uso transacionais. Isso ocorre porque a maior parte dos dados que entram em um banco de dados analítico vem de um sistema transacional, onde o ACID já foi aplicado, ou de outro tipo de sistema de registro (system of record), onde os dados são conhecidos por estarem corretos. Aplicar a conformidade ACID é muito intensivo em recursos; portanto, fazê-lo no nível do banco de dados analítico reduziria drasticamente o desempenho.
+
+Normalização de Dados
+Os bancos de dados transacionais funcionam melhor quando os dados que contêm são organizados de acordo com princípios de normalização. Um banco de dados normalizado garante precisão, evitando redundâncias e duplicação de dados. Ele faz isso separando dados relacionados que não são totalmente dependentes em tabelas separadas que são conectadas por chaves. Isso significa que alterar os dados em uma tabela não afetará os dados em outras tabelas. Isso deve soar familiar para você a partir da lição anterior sobre bancos de dados relacionais.
+
+Os bancos de dados podem ser normalizados em diferentes graus. A terceira forma normal (3NF) é um esquema comumente usado em bancos de dados transacionais. Em um esquema 3NF, cada tabela tem uma chave primária que pode ser usada para vincular dados nessa tabela a outras tabelas. Além disso, as colunas que não são chaves (non-key columns) nessa tabela contêm valores que são determinados somente pela chave primária dessa tabela. Isso é chamado de dependência. As colunas que não são chaves em uma tabela de dados não são dependentes umas das outras ou de qualquer outra tabela no banco de dados. Portanto, alterar os dados em uma tabela não afetará os dados em outras tabelas. Essencialmente, isso significa que não há redundância nos dados — cada registro é independente, portanto, atualizar um valor não-chave no banco de dados não tem impacto em nenhum outro valor no banco de dados.
+
+Bancos de Dados Não Relacionais
+
+Introdução
+Os dados gerados de diferentes fontes normalmente têm estruturas diferentes. Você pode imaginar que os dados coletados de transações financeiras diferirão significativamente dos dados de mídias sociais. Da mesma forma, os dados de sistemas científicos terão uma estrutura diferente dos sistemas de marketing. Na verdade, a estrutura de um conjunto de dados varia quase tanto quanto os dados dentro dele. Isso significa que os métodos usados para armazenar e acessar dados também devem variar de acordo com os requisitos do banco de dados em questão. Embora os bancos de dados relacionais existam há bastante tempo, eles não são a única opção disponível, nem sempre são a melhor opção.
+
+Esta lição descreve três tipos de bancos de dados não relacionais. Você abordará os seguintes tópicos:
+
+Bancos de Dados de Par Chave-Valor
+
+Bancos de Dados Orientados a Documentos
+
+Bancos de Dados de Grafos
+
+Bancos de Dados de Par Chave-Valor
+Os pares chave-valor são um modelo de dados poderoso usado em vários cenários diferentes. Eles armazenam dados como um conjunto de pares, cada um envolvendo uma chave e um valor. Aqui, os dois elementos trabalham em conjunto para armazenar informações. A chave serve como um identificador único ou caminho para o valor. As chaves podem ser qualquer coisa, dependendo das restrições impostas pelo software do banco de dados. Os valores em um par chave-valor podem ser qualquer coisa, desde uma simples string até um objeto complexo, como um vídeo ou documento. Em um banco de dados chave-valor, os pares chave-valor são coletados para produzir dicionários ou coleções não ordenadas. Eles usam estruturas de índice compactas e eficientes para localizar rapidamente e com confiabilidade um valor por sua chave. Isso é semelhante à maneira como você localiza uma palavra que gostaria de definir em um dicionário físico. Mais hierarquia pode ser introduzida definindo um conjunto de pares chave-valor dentro de outro, criando uma relação pai-filho. Isso é chamado de aninhamento (nesting) e permite mais flexibilidade e maior poder.
+
+A imagem interativa abaixo mostra alguns exemplos de pares chave-valor. Clique nos sinais de mais para saber mais.
+*(Imagem interativa: exemplos de pares chave-valor como 'Cidade'='Nova York', 'População'=8419600)*
+
+Os bancos de dados chave-valor são mais adequados para aplicações que exigem muitas leituras e gravações pequenas e contínuas e para aplicações que não requerem atualizações frequentes ou precisam suportar consultas complexas. Um exemplo disso é o armazenamento de informações de sessão da web. Cada sessão da web é única e, portanto, recebe um ID de sessão, que pode servir como a chave para as informações da sessão. O valor pode então ser composto por todas as informações da sessão em um objeto. Esses dados são armazenados durante a sessão da web e não precisam ser atualizados posteriormente.
+
+Outro caso de uso é para armazenar dados de sensores. Isso é comum em indústrias como petróleo e gás, onde há múltiplos sensores enviando dados para vários propósitos, resultando em leituras e gravações contínuas. O fluxo constante de dados desses sensores torna o armazenamento simples e eficiente oferecido por um banco de dados chave-valor ideal.
+
+Exemplos de bancos de dados chave-valor incluem Redis, Riak, Hazelcast, DynamoDB.
+
+Vantagens
+
+Simplicidade: O formato simples dos dados permite operações aceleradas de leitura e gravação.
+
+Eficiência e Escalabilidade: Como os armazenamentos chave-valor sempre usam acesso por chave primária, eles geralmente têm ótimo desempenho e podem ser facilmente dimensionados quando a leitura de valores de chave individuais é desejada.
+
+Desvantagens
+
+Desempenho Analítico: Pares chave-valor carecem das otimizações de objeto inerentes a sistemas não chave-valor. Por exemplo, estruturas predefinidas, índices e estatísticas não podem ser facilmente manipulados com este tipo de dado.
+
+Falta de Suporte ACID: Muitos bancos de dados chave-valor não suportam conformidade ACID, o que não é ideal para transações.
+
+Esquema Confuso: Embora a falta de esquema possa aumentar a velocidade de desenvolvimento, também pode potencialmente causar confusão e atrasos a longo prazo.
+
+Bancos de Dados Orientados a Documentos
+Uma maneira de organizar bancos de dados se afasta da estrutura tradicional de linhas e colunas. Em vez disso, os dados são armazenados como uma série de documentos. Neste contexto, um documento é um objeto que encapsula e codifica dados em algum formato padrão. Formatos típicos incluem XML, YAML e JSON. Cada documento é uma entrada de dados auto-suficiente que inclui todas as informações necessárias para entendê-lo.
+
+Vamos explorar este conceito usando um exemplo. Suponha que você tivesse um banco de dados de veículos e quisesse armazenar informações sobre o carro ilustrado abaixo.
+(Imagem de um carro)
+
+Se você estivesse usando um banco de dados relacional, primeiro teria que decompor o carro em seus componentes para criar tabelas separadas para a carroceria, o tipo de pintura, o motor, etc.
+(Diagrama de decomposição do carro em partes)
+
+Antes de ler os dados, você teria que recompor tudo, o que é altamente ineficiente. É aqui que uma abordagem orientada a documentos se torna útil. No modelo orientado a documentos, as informações são armazenadas em arquivos, e não há necessidade de decompor ou recompor nada, economizando tempo e espaço em disco.
+
+Abaixo está um exemplo de como o registro do carro poderia ser em formato JSON. Observe que todas as informações estão contidas em um documento. Os dados no documento JSON assumem o formato de campo:valor. O nome do campo permite que você veja que tipo de dado está sendo armazenado apenas passando os olhos pelo documento. Observe que valores aninhados, objetos contidos dentro de outro objeto, também são permitidos. Por exemplo, o campo "opções" contém cinco pares campo:valor aninhados.
+
+json
+{
+  "marca": "Ford",
+  "modelo": "Mustang",
+  "ano": 2022,
+  "cor": "vermelho",
+  "opções": {
+    "transmissao": "automática",
+    "tracao": "traseira",
+    "ar_condicionado": true,
+    "audio_premium": true,
+    "tapetes_esportivos": true
+  }
+}
+Os bancos de dados orientados a documentos usam um constructo de esquema na leitura (schema-on-read), que permite flexibilidade na formatação. Suponha que você quisesse armazenar dados para dois tipos de veículos totalmente diferentes - os dados para uma moto de neve, juntamente com os dados para o carro. Isso criaria um conflito estrutural potencial porque algumas das opções disponíveis para o carro, como áudio e tapetes, não estão disponíveis para uma moto de neve. Como você está usando um banco de dados orientado a documentos, isso não é um problema. Você pode simplesmente colocar os dados que tem em um documento. O formato é adaptável o suficiente para permitir essa diferença.
+
+Um dos desafios ao usar um banco de dados orientado a documentos é sua falta de suporte a SQL. É frequentemente chamado de "NoSQL" por esse motivo. Muitas das ferramentas que suportam bancos de dados orientados a documentos adicionaram maneiras de consultar dados deles usando SQL ou uma linguagem semelhante a SQL. Mas isso exige a imposição de regras de esquema nos documentos para fazê-los se conformarem a linhas e colunas, o que elimina suas maiores vantagens.
+
+Exemplos de bancos de dados de documentos incluem MongoDB, CouchDB, GemStone, CosmosDB e DocumentDB.
+
+Vantagens
+
+Flexibilidade: Bancos de dados orientados a documentos espelham dinamicamente suas contrapartes de aplicação, o que significa que não precisam ser desconstruídos em objetos relacionais. Também significa que o tempo de design é significativamente reduzido em relação aos bancos de dados relacionais/colunares.
+
+Desempenho: As operações podem ser executadas com pouca ou nenhuma manipulação de dados, equivalendo a menor I/O e desempenho vastamente superior em relação aos seus primos relacionais e colunares.
+
+Escalabilidade: Eles podem escalar horizontalmente (scale-out) e verticalmente (scale-up).
+
+Desvantagens
+
+Padrões de Uso Específicos: Há muitas opções de fornecedores para escolher, e pode ser difícil encontrar documentação para uso fora da documentação do próprio fornecedor.
+
+Falta de Estrutura: Isso só é uma desvantagem se você exigir dados estruturados e em rede.
+
+Falta de Suporte SQL: A falta de estrutura nesses bancos de dados os torna mais difíceis de consultar.
+
+Bancos de Dados de Grafos
+Os bancos de dados de grafos armazenam dados de uma maneira completamente diferente. Eles usam geometria vetorial para representar dados como uma série de nós, arestas e propriedades. Vamos explorar esses conceitos mais diretamente.
+
+Nós: Aqui, um nó representa uma entidade ou instância. Dependendo do caso de uso do banco de dados em questão, isso pode incluir dados relativos a pessoas, empresas, contas ou outros itens sendo rastreados. Nesse sentido, os nós são aproximadamente equivalentes a um registro, relação ou linha em um banco de dados relacional, ou um documento em um banco de dados orientado a documentos.
+
+Arestas: As informações sobre a relação entre os nós são armazenadas como arestas (também chamadas de grafos ou relacionamentos). Você pode pensar em arestas como uma linha entre dois pontos em um mapa. Nessa analogia, cada um desses pontos será representado por um nó diferente.
+
+Propriedades: Em bancos de dados de grafos, as propriedades registram atributos associados aos nós. Por exemplo, imagine que você tem um banco de dados de grafos que contém dados relativos a pedidos. Cada pedido será representado como um nó separado. Cada nó será vinculado às propriedades desse pedido, incluindo nome do cliente, localização, nome do fornecedor e nome do produto. Neste exemplo, as arestas descreveriam a relação tanto entre os próprios nós quanto as propriedades anexadas a eles. Notavelmente, as arestas também descrevem a relação entre uma propriedade e outra. Dessa forma, padrões significativos emergem ao examinar as conexões e interconexões de nós, propriedades e arestas.
+
+O diagrama abaixo ilustra o principal benefício dos bancos de dados de grafos em ação. Aqui, você pode ver a capacidade de lidar com dados complexos, interconectados ou em rede de uma maneira que gera insights. Muitas tecnologias comuns fazem uso dessa abordagem. Por exemplo, o LinkedIn usa bancos de dados de grafos para armazenar facilmente informações sobre uma rede incrivelmente complexa de usuários. Neste exemplo, os nós são os usuários do LinkedIn, as propriedades são as informações no perfil de um usuário e as arestas são as conexões entre os usuários.
+(Diagrama de um grafo mostrando nós (pessoas, empresas) conectados por arestas com rótulos como 'TRABALHA_EM', 'CONHECE')
+
+Exemplos de bancos de dados de grafos incluem Neo4J, OrientDB, ArangoDB, TitanDB.
+
+Vantagens
+
+Mapeamento de Relacionamentos: Bancos de dados de grafos representam as relações entre elementos como uma característica inerente de seu design. Eles não requerem atividade de processamento adicional, como as operações de junção (join) exigidas em bancos de dados relacionais.
+
+Velocidade: Bancos de dados de grafos permitem a identificação rápida de relacionamentos.
+
+Desvantagens
+
+Não Apropriado para Transações: Como a maioria de seus parentes não relacionais, bancos de dados de grafos não são uma boa escolha para sistemas transacionais.
+
+Menor Adoção: A base de usuários para bancos de dados de grafos é relativamente pequena, o que pode causar problemas com suporte de código aberto.
