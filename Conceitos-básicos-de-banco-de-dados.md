@@ -90,3 +90,98 @@ Armazena metadados sobre a estrutura do banco de dados, como definições de tab
 Gerenciador de Conexões:
 Gerencia conexões de clientes, autenticação e comunicação entre usuários/aplicações e o servidor de banco de dados.
 
+Database Management Systems (DBMS)
+Introduction
+A Database Management System (DBMS) is used to manage a database. A DBMS enables users to create, read, update, delete, and secure data within a database. It essentially serves as an interface between the database and the end-user or application.
+
+In this lesson, you will explore the following topics regarding database management systems:
+
+[What can a DBMS do?](https://orbit.starburst.io/path/starburst-certified-seller/database-basics/15327#what)
+[Components of a DBMS](https://orbit.starburst.io/path/starburst-certified-seller/database-basics/15327#components)
+What can a DBMS do?
+A DBMS may support the following administrative tasks:
+
+Configuring authentication and authorization
+This includes configuring user accounts, defining access policies, and modifying restrictions. These operations allow administrators to limit access to underlying data, control user actions, and manage users in databases.
+
+Providing data backup
+A DBMS can simplify the database backup process by providing a simple interface to manage backups. 
+
+Performance tuning
+By using integrated tools, a DBMS can monitor the performance of databases and enable users to tune databases by creating optimized indexes. This reduces I/O to optimize SQL queries, enabling the best performance from the database.
+
+Data recovery
+A DBMS provides a recovery platform with the necessary tools to fully or partially restore databases to their previous state.
+
+Centralized data viewing
+A DBMS provides a centralized view of data that can be accessed by multiple users in a secure manner. 
+
+Features of a DBMS
+A Database Management System is a complex component of the data ecosystem and has many integrated pieces that allow it to function as intended. A typical enterprise-grade Database Management System has the following features:
+
+Storage engine
+The storage engine is the core component of a DBMS. It interacts with the file system at an OS level to store data. All queries go through the storage engine. 
+
+Query language
+The DBMS must also provide an application programming interface (API) to access and modify the data, typically in the form of a query language. SQL is an example of such a query language.
+
+Optimization engine
+An optimization engine is used to parse queries and determine the best execution plan.  
+
+Query processor
+The query processor acts as the intermediary between the queries written by the end-user and the database. It interprets queries and makes them into actionable commands that can be understood by the database to perform the appropriate functionality.
+
+Support for indexing
+Indexes are special lookup data structures that can be used to speed up data retrieval. An index in a database is similar to an index in the back of a book, or a card catalog at a library.
+
+Metadata catalog
+The metadata catalog can also be referred to as the system catalog or database dictionary. It is a repository for all of the database objects that have been created. This repository is updated dynamically whenever an object is created within the database. This catalog is used to verify user requests for data. 
+
+Log manager
+The log manager is essential in managing data integrity, backup, and recovery. It keeps a record of all changes made to data managed by the DBMS, and ensures that the records are made efficiently and accurately. 
+
+Data utilities
+A DBMS typically includes an additional set of utilities for managing activities such as reorganization, runstats, backup and copy, recovery, integrity check, load data, unload data, and repair database.
+
+Bancos de Dados Relacionais
+
+Introdução
+Nas lições anteriores, você aprendeu que os dados dentro de um banco de dados são organizados para busca e recuperação rápidas. Mas o que isso realmente significa? Dependendo da finalidade de um banco de dados, existem certas formas de estruturá-lo que permitirão que um computador encontre e reúna dados relevantes com eficiência. Isso pode ser ilustrado com um exemplo simples. Imagine que você trabalha como recepcionista em um consultório médico que possui apenas cópias físicas em papel dos prontuários dos pacientes. Cada vez que um paciente chega para uma consulta, você precisa buscar seu prontuário para entregar à enfermeira. Naturalmente, se os prontuários estiverem organizados em ordem alfabética pelo nome do paciente, seu trabalho se tornará muito mais fácil e rápido. Da mesma forma, a maneira como você estrutura um banco de dados pode facilitar para o computador "fazer seu trabalho".
+
+Uma dessas formas de estruturar um banco de dados, de maneira relacional, será o tópico desta lição. Você aprenderá sobre bancos de dados relacionais através dos seguintes tópicos:
+
+Bancos de dados relacionais: Colunas e linhas
+
+O que é um banco de dados relacional? - Vídeo
+
+Bancos de Dados Relacionais: Colunas e Linhas
+Um banco de dados relacional ou tabular é um sistema que organiza os dados em relações predefinidas. Ele representa os dados como uma ou mais tabelas compostas de linhas e colunas. Na terminologia de banco de dados, as linhas são frequentemente chamadas de registros, enquanto as colunas são frequentemente chamadas de campos. Cada linha representa um objeto e as informações sobre esse objeto. Cada coluna representa um tipo de informação sobre todos os objetos na tabela.
+
+Observe a imagem abaixo para uma representação visual da terminologia apresentada. A tabela contém dados sobre estudantes de uma universidade. Cada linha representa um estudante, e cada coluna representa um tipo de informação sobre esse estudante, como nome, sobrenome e endereço de e-mail.
+
+(Imagem de uma tabela de exemplo: "students" com colunas: student_id, first_name, last_name, email, e linhas de dados)
+
+De onde vem a parte "relacional"? Os bancos de dados relacionais permitem que várias tabelas sejam vinculadas de maneiras que espelham relações existentes no mundo real. Um esquema (schema) define como os dados são organizados e conectados dentro de um banco de dados relacional. Considere novamente a tabela students. Na realidade, existem muito mais categorias de dados dos estudantes do que as listadas na tabela. Alguns exemplos são sua grade horária, notas e professores. Embora você pudesse simplesmente colocar todas essas informações na tabela students, você acabaria com informações redundantes, algo que é desencorajado em bancos de dados relacionais. Diferentes categorias de dados recebem suas próprias tabelas, e então essas tabelas são relacionadas entre si por meio de uma estrutura ou esquema predefinido. Os relacionamentos facilitam consultar os dados e unir informações. Por exemplo, se você quisesse listar a grade horária de um estudante específico, poderia encontrar facilmente essa informação, mesmo que ela precise ser coletada de duas tabelas diferentes.
+
+O que é um banco de dados relacional? - Vídeo
+Vamos continuar com o exemplo da tabela students e imaginar que você está tentando construir um banco de dados relacional para armazenar informações dos estudantes de uma universidade. O vídeo a seguir descreve o processo de projetar tabelas para armazenar essas informações e chaves para distinguir entre os registros nas tabelas. Este vídeo também define os relacionamentos entre as tabelas em um banco de dados.
+
+(Link ou referência a um vídeo explicativo)
+
+O vídeo acima fornece um exemplo muito simples da estrutura de um banco de dados relacional na prática. Ele fornece uma maneira de apresentar a você os principais princípios em jogo ao considerar como esse tipo de banco de dados é usado. Use o resumo abaixo para revisar as principais ideias aprendidas no vídeo.
+
+Termos Importantes
+
+Os dados em um banco de dados relacional são armazenados em tabelas, compostas de linhas e colunas.
+
+Um esquema (schema) define como os dados são organizados e conectados dentro de um banco de dados.
+
+Cada tabela deve ter uma coluna chave, que atribui um identificador único a cada registro em uma tabela.
+
+Existem diferentes tipos de chaves, duas das quais são primária e estrangeira.
+
+Uma chave primária é usada para garantir que cada linha em uma tabela seja única.
+
+Uma chave estrangeira pode ser uma ou mais colunas e é usada para fornecer uma ligação entre duas tabelas.
+
+Uma chave natural é um tipo de chave única formada por atributos que existem e são usados no mundo externo fora do banco de dados.
